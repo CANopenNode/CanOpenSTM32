@@ -11,7 +11,8 @@
 #include "CANopen.h"
 #include "main.h"
 
-/* Set to 1 (compiler symbol) to let the LSS master change the CAN bit rate. Fill also the bit timings in CO_app_LSS.c */
+/* Set to 1 (compiler symbol) to let the LSS master change the CAN bit rate. Fill also the bit timings in CO_app_LSS.c
+ */
 #ifndef CO_STM32_LSS_BITRATE
 #define CO_STM32_LSS_BITRATE 0
 #endif

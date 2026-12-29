@@ -167,8 +167,8 @@ canopen_lss_init(CANopenNodeSTM32* canopenSTM32) {
     CO_LSSslave_initActBitRateCall(node->canOpenStack->LSSslave, NULL, activate_bit_rate);
 }
 
-/* CiA 305: stop transmission, wait for delay, switch, wait for delay again. CANopen objects are not touched, so the node
- * stays in LSS configuration state. */
+/* CiA 305: stop transmission, wait for delay, switch, wait for delay again. CANopen objects are not touched, so the
+ * node stays in LSS configuration state. */
 bool_t
 canopen_lss_process(void) {
     uint32_t now = HAL_GetTick();
@@ -192,7 +192,8 @@ canopen_lss_process(void) {
                 switchState = SWITCH_IDLE;
             }
             break;
-        default: break;
+        default:
+            break;
     }
 
     return switchState != SWITCH_IDLE;
