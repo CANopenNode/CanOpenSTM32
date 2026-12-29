@@ -11,6 +11,12 @@
 #include "CANopen.h"
 #include "main.h"
 
+/* Set to 1 (compiler symbol) to let the LSS master change the CAN bit rate. Fill also the bit timings in CO_app_LSS.c
+ */
+#ifndef CO_STM32_LSS_BITRATE
+#define CO_STM32_LSS_BITRATE 0
+#endif
+
 /* CANHandle : Pass in the CAN Handle to this function and it wil be used for all CAN Communications. It can be FDCan or
  CAN
  * and CANOpenSTM32 Driver will take of care of handling that
