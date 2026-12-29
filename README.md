@@ -214,6 +214,9 @@ void canopen_task(void *argument)
 
 - Run your project on the target board, you should be able to see bootup message on startup
 
+### Changing the bit rate with LSS (optional)
+To let the LSS master change the CAN bit rate, add compiler symbol `CO_STM32_LSS_BITRATE=1` and fill the `LSS_BIT_TIMING_xxx` list in `CO_app_LSS.c` for your CAN clock. If your code sends CAN messages without CANopenNode, don't send them while `CANmodule->CANnormal` is `false`.
+
 ### Known limitations : 
 
 - We have never tested the multiple CANOpen on a single STM32 device, but the original CANOpenNode has the capability to use multi modules, which you can develop yourself.

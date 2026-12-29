@@ -30,6 +30,7 @@
 #include <inttypes.h>
 #include <stdio.h>
 
+#include "CO_app_LSS.h"
 #include "CO_storageBlank.h"
 #include "OD.h"
 
@@ -153,6 +154,9 @@ canopen_app_resetCommunication() {
         log_printf("Error: LSS slave initialization failed: %d\n", err);
         return 2;
     }
+#if CO_STM32_LSS_BITRATE
+    canopen_lss_init(canopenNodeSTM32);
+#endif
 
     canopenNodeSTM32->activeNodeID = canopenNodeSTM32->desiredNodeID;
     uint32_t errInfo = 0;
@@ -220,6 +224,12 @@ canopen_app_process() {
     time_current = HAL_GetTick();
 
     if ((time_current - time_old) > 0) { // Make sure more than 1ms elapsed
+#if CO_STM32_LSS_BITRATE
+        if (canopen_lss_process()) {
+            time_old = time_current; /* Bit rate switch in progress, CANopen is paused */
+            return;
+        }
+#endif
         /* CANopen process */
         CO_NMT_reset_cmd_t reset_status;
         uint32_t timeDifference_us = (time_current - time_old) * 1000;
